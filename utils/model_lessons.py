@@ -206,6 +206,20 @@ def show_lesson(slug):
     model = _build_model(slug, value, extra)
     model.fit(X_train, y_train)
 
+    if slug == "polynomial":
+        scaler = model.named_steps["standardscaler"]
+        ridge = model.named_steps["ridge"]
+        beta = ridge.coef_ / scaler.scale_
+        intercept = float(ridge.intercept_ - np.sum(ridge.coef_ * scaler.mean_ / scaler.scale_))
+        equation = f"\\widehat{{y}} = {intercept:.3f}"
+        for power, coefficient in enumerate(beta, start=1):
+            sign = "+" if coefficient >= 0 else "-"
+            term = "x" if power == 1 else f"x^{{{power}}}"
+            equation += f" {sign} {abs(coefficient):.3f}{term}"
+        st.markdown("### Equação polinomial estimada")
+        st.latex(equation)
+        st.caption(f"x é a temperatura em °C; ŷ é a produtividade estimada. Os coeficientes foram convertidos para a escala original de temperatura. O ajuste atual usa grau {value}.")
+
     st.markdown("### Resultado no conjunto de teste")
     predictions = model.predict(X_test)
     if slug == "logistic":
