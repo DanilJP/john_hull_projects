@@ -23,6 +23,9 @@ html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
 .section-head p { color:var(--muted); margin:0; }
 .project-card { height:100%; min-height:410px; overflow:hidden; background:white; border:1px solid var(--line); border-radius:18px; box-shadow:0 5px 18px #102a4309; transition:transform .2s ease,box-shadow .2s ease; }
 .project-card:hover { transform:translateY(-5px); box-shadow:0 18px 36px #102a4318; }
+.theme-card { min-height:250px; padding:2rem; border-radius:20px; color:white; display:flex; flex-direction:column; justify-content:flex-end; box-shadow:0 12px 30px #102a4318; }
+.theme-card h3 { color:white; font:700 1.7rem Manrope,sans-serif; margin:0 0 .5rem; }
+.theme-card p { color:#e4eef4; font-size:.95rem; line-height:1.6; margin:0; max-width:440px; }
 .project-card img { width:100%; height:178px; object-fit:cover; display:block; background:#d9e2ec; }
 .project-body { padding:1.35rem 1.4rem 1rem; }
 .project-no { color:var(--teal); font-size:.72rem; letter-spacing:.13em; font-weight:700; text-transform:uppercase; }
@@ -41,18 +44,46 @@ st.markdown("""
 <section class="hero">
   <div class="hero-kicker">Portfólio · Finanças quantitativas</div>
   <h1>Daniel Juliano</h1>
-  <p>Modelos, conceitos e ferramentas para entender risco e derivativos. Explore os projetos abaixo.</p>
+  <p>Modelos, conceitos e ferramentas em ciência de dados e finanças. Escolha um tema para explorar os projetos.</p>
 </section>
-<div class="section-head"><div class="eyebrow">Projetos selecionados</div><h2>Finanças aplicadas, do conceito à prática</h2><p>Estudos inspirados em Options, Futures, and Other Derivatives, de John C. Hull.</p></div>
 """, unsafe_allow_html=True)
 
-for start in range(0, len(projects), 3):
-    row = projects[start:start + 3]
-    cols = st.columns(len(row), gap="large")
-    for offset, (col, proj) in enumerate(zip(cols, row)):
-        i = start + offset
+themes = {
+    "Ciência de Dados": {
+        "description": "Dados, modelos estatísticos e aprendizado de máquina aplicados a problemas práticos.",
+        "style": "background:linear-gradient(135deg,#087e8b,#164e63);",
+    },
+    "Finanças": {
+        "description": "Derivativos, risco e estratégias quantitativas, incluindo estudos inspirados em John C. Hull.",
+        "style": "background:linear-gradient(135deg,#163f5f,#102a43);",
+    },
+}
+
+if "selected_theme" not in st.session_state:
+    st.session_state.selected_theme = None
+
+if st.session_state.selected_theme is None:
+    st.markdown('<div class="section-head"><div class="eyebrow">Explore por tema</div><h2>Escolha uma área</h2><p>Os projetos aparecem depois que você seleciona um tema.</p></div>', unsafe_allow_html=True)
+    theme_cols = st.columns(2, gap="large")
+    for col, (theme, details) in zip(theme_cols, themes.items()):
         with col:
-            st.markdown(f"""
+            st.markdown(f'<div class="theme-card" style="{details["style"]}"><h3>{theme}</h3><p>{details["description"]}</p></div>', unsafe_allow_html=True)
+            if st.button(f"Ver projetos de {theme}  →", key=f"theme_{theme}", use_container_width=True):
+                st.session_state.selected_theme = theme
+                st.rerun()
+else:
+    selected_theme = st.session_state.selected_theme
+    st.button("← Todos os temas", key="back_to_themes", on_click=lambda: st.session_state.update(selected_theme=None))
+    st.markdown(f'<div class="section-head"><div class="eyebrow">{selected_theme}</div><h2>Projetos de {selected_theme}</h2></div>', unsafe_allow_html=True)
+    theme_projects = [project for project in projects if project.get("theme") == selected_theme]
+
+    for start in range(0, len(theme_projects), 3):
+        row = theme_projects[start:start + 3]
+        cols = st.columns(len(row), gap="large")
+        for offset, (col, proj) in enumerate(zip(cols, row)):
+            i = start + offset
+            with col:
+                st.markdown(f"""
         <article class="project-card">
           <img src="{proj['image']}" alt="{proj['title']}">
           <div class="project-body"><div class="project-no">Estudo {i+1:02d}</div>
@@ -62,7 +93,7 @@ for start in range(0, len(projects), 3):
           {''.join(f'<span class="tag">{tag}</span>' for tag in proj['tags'])}</div>
         </article>
         """, unsafe_allow_html=True)
-            if st.button("Explorar projeto  →", key=f"btn_{proj['id']}", use_container_width=True):
-                st.switch_page("pages/" + proj["file"])
+                if st.button("Explorar projeto  →", key=f"btn_{proj['id']}", use_container_width=True):
+                    st.switch_page("pages/" + proj["file"])
 
 st.markdown('<div class="footer">Daniel Juliano · Estudos em derivativos e risco</div>', unsafe_allow_html=True)

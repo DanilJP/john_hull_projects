@@ -1,6 +1,7 @@
 projects = [
     {
         "id": "p_greeks_191",
+        "theme": "Finanças",
         "file": "Greeks_Illustration.py",
         "title": "19.1 - Ilustração: As letras gregas",
         "subtitle": "Black–Scholes–Merton · Call vendida · Hedge delta",
@@ -10,6 +11,7 @@ projects = [
     },
     {
         "id": "p_covered_192",
+        "theme": "Finanças",
         "file": "Covered_and_Naked.py",
         "title": "19.2 - Posições cobertas e a descoberto",
         "subtitle": "Call vendida · Payoff · Risco de hedge",
@@ -19,6 +21,7 @@ projects = [
     },
     {
         "id": "p_stop_loss_193",
+        "theme": "Finanças",
         "file": "Stop_Loss_Hedge.py",
         "title": "19.3 - Estratégia de stop-loss",
         "subtitle": "Hedge discreto · Monte Carlo · Risco de trajetória",
@@ -28,6 +31,7 @@ projects = [
     },
     {
         "id": "p1",
+        "theme": "Finanças",
         "file": "Cross_Hedging.py",
         "title": "3.4 - Cross Hedging",
         "subtitle": "Derivativos · Hedge Ratio · Streamlit",
@@ -37,6 +41,7 @@ projects = [
     },
     {
         "id": "p2",
+        "theme": "Finanças",
         "file": "Rolling_Hedge.py",
         "title": "3.6 - Rolling Hedge",
         "subtitle": "Futuros · Rolagem · Liquidez & Fluxo de Caixa",
@@ -46,6 +51,7 @@ projects = [
     },
     {
         "id": "p_market_risk",
+        "theme": "Finanças",
         "file": "Market_Price_of_Risk.py",
         "title": "28.1 - Market Price of Risk",
         "subtitle": "λ = (μ − r) / σ · Martingales & Measures",
@@ -55,6 +61,7 @@ projects = [
     },
     {
         "id": "p_linear_regression",
+        "theme": "Ciência de Dados",
         "file": "Linear_Regression.py",
         "title": "1.1 - Regressão Linear",
         "subtitle": "Ciência de Dados · Machine Learning · Python",
