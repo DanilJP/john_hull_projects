@@ -74,6 +74,7 @@ if st.session_state.selected_theme is None:
                 st.rerun()
 else:
     selected_theme = st.session_state.selected_theme
+    st.write("")  # Add spacing before the back button
     st.button("← Todos os temas", key="back_to_themes", on_click=lambda: st.session_state.update(selected_theme=None))
     st.markdown(f'<div class="section-head"><div class="eyebrow">{selected_theme}</div><h2>Projetos de {selected_theme}</h2></div>', unsafe_allow_html=True)
     theme_projects = [project for project in projects if project.get("theme") == selected_theme]
