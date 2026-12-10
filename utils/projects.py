@@ -68,6 +68,16 @@ projects = [
         "short": "Explore como horas de estudo se relacionam com notas usando regressão linear, métricas e visualização interativa.",
         "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
         "tags": ["Ciência de Dados", "Regressão", "Scikit-learn"]
+    },
+    {
+        "id": "p_regression_models",
+        "theme": "Ciência de Dados",
+        "file": "Regression_Models.py",
+        "title": "1.2 - Laboratório de Modelos de Regressão",
+        "subtitle": "Comparação · Regularização · Árvores · SVR",
+        "short": "Compare modelos clássicos de regressão e classificação, explore suas métricas e entenda quando cada abordagem pode ser útil.",
+        "image": "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1200&q=80",
+        "tags": ["Ciência de Dados", "Machine Learning", "Modelos"]
     }
     ]
 
