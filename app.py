@@ -1,154 +1,68 @@
 import streamlit as st
 from utils.projects import projects
 
-st.set_page_config(page_title="Portfólio — Daniel Juliano", layout="wide",initial_sidebar_state="collapsed")
+st.set_page_config(page_title="Daniel Juliano | Quant Finance", page_icon="◈", layout="wide", initial_sidebar_state="collapsed")
+
 st.markdown("""
-    <style>
-        [data-testid="stSidebar"] {
-            display: none;
-        }
-        /* Ajusta conteúdo para ocupar largura total */
-        [data-testid="stSidebarNav"] { 
-            display: none;
-        }
-        [data-testid="main-menu"] {
-            visibility: hidden;
-        }
-        [data-testid="collapsedControl"] {
-            display: none;
-        }
-    </style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root { --ink:#102a43; --muted:#627d98; --teal:#087e8b; --line:#d9e2ec; --paper:#f4f7fa; }
+html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
+.stApp { background:var(--paper); color:var(--ink); }
+[data-testid="stSidebar"], [data-testid="stSidebarNav"], [data-testid="collapsedControl"] { display:none; }
+[data-testid="stMainMenu"] { visibility:hidden; }
+.block-container { max-width:1320px; padding:3.2rem 3rem 4rem; }
+.eyebrow { color:var(--teal); text-transform:uppercase; letter-spacing:.16em; font-size:.73rem; font-weight:700; margin-bottom:14px; }
+.hero { padding:2.7rem 3rem; border-radius:24px; color:white; background:linear-gradient(115deg,#102a43 0%,#163f5f 62%,#087e8b 140%); position:relative; overflow:hidden; box-shadow:0 18px 45px #102a4326; }
+.hero:after { content:''; position:absolute; width:290px; height:290px; border:1px solid #ffffff20; border-radius:50%; right:-55px; top:-130px; box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff06; }
+.hero-kicker { font-size:.77rem; letter-spacing:.16em; text-transform:uppercase; color:#a8dadc; font-weight:700; }
+.hero h1 { font-family:Manrope,sans-serif; font-size:clamp(2.5rem,5vw,4rem); letter-spacing:-.055em; line-height:1.08; margin:.6rem 0 .8rem; color:white; }
+.hero p { color:#d9e8ef; font-size:1.05rem; max-width:680px; line-height:1.7; margin:0; }
+.section-head { margin:2.8rem 0 1.25rem; }
+.section-head h2 { font-family:Manrope,sans-serif; color:var(--ink); font-size:1.55rem; letter-spacing:-.035em; margin:0 0 .35rem; }
+.section-head p { color:var(--muted); margin:0; }
+.project-card { height:100%; min-height:410px; overflow:hidden; background:white; border:1px solid var(--line); border-radius:18px; box-shadow:0 5px 18px #102a4309; transition:transform .2s ease,box-shadow .2s ease; }
+.project-card:hover { transform:translateY(-5px); box-shadow:0 18px 36px #102a4318; }
+.project-card img { width:100%; height:178px; object-fit:cover; display:block; background:#d9e2ec; }
+.project-body { padding:1.35rem 1.4rem 1rem; }
+.project-no { color:var(--teal); font-size:.72rem; letter-spacing:.13em; font-weight:700; text-transform:uppercase; }
+.project-title { color:var(--ink); font:700 1.16rem Manrope,sans-serif; margin:.45rem 0 .4rem; }
+.project-sub { color:var(--muted); font-size:.82rem; min-height:2.5rem; line-height:1.5; }
+.project-desc { color:#334e68; font-size:.9rem; line-height:1.65; min-height:4.3rem; }
+.tag { display:inline-block; border:1px solid #c7e9e7; background:#effafa; color:#087e8b; border-radius:99px; padding:.28rem .65rem; font-size:.72rem; font-weight:600; margin:0 .3rem .3rem 0; }
+.stButton>button { border:0!important; border-radius:10px!important; background:#087e8b!important; color:white!important; font-weight:700!important; min-height:2.8rem; transition:all .18s ease; }
+.stButton>button:hover { background:#06636d!important; box-shadow:0 7px 18px #087e8b36!important; transform:translateY(-1px); }
+.footer { margin-top:3rem; padding-top:1.2rem; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem; }
+@media(max-width:700px){ .block-container{padding:1.4rem 1rem 2rem}.hero{padding:2rem 1.5rem;border-radius:18px}.project-card{min-height:0}.project-sub,.project-desc{min-height:0} }
+</style>
 """, unsafe_allow_html=True)
-# ---------------------- CSS + animação ----------------------
-st.markdown(
-    """
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-    html, body, [class*='css']  {font-family: 'Inter', sans-serif; background-color:#f7fafc;}
 
-    /* header / hero */
-    .hero-card { max-width: 960px; margin: 28px auto 12px auto; padding: 18px 22px; border-radius: 14px;
-        background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(250,250,255,0.7));
-        box-shadow: 0 8px 30px rgba(15,23,42,0.06); border: 1px solid rgba(15,23,42,0.04);
-        display: flex; align-items: center; gap: 18px; }
+st.markdown("""
+<section class="hero">
+  <div class="hero-kicker">Portfólio · Finanças quantitativas</div>
+  <h1>Daniel Juliano</h1>
+  <p>Modelos, conceitos e ferramentas para entender risco e derivativos. Explore os projetos abaixo.</p>
+</section>
+<div class="section-head"><div class="eyebrow">Projetos selecionados</div><h2>Finanças aplicadas, do conceito à prática</h2><p>Estudos inspirados em Options, Futures, and Other Derivatives, de John C. Hull.</p></div>
+""", unsafe_allow_html=True)
 
-    .avatar { width: 64px; height: 64px; border-radius: 12px;
-        background: linear-gradient(135deg, #6366f1, #3b82f6);
-        display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:20px;
-        box-shadow: 0 6px 18px rgba(59,130,246,0.12); }
-
-    .hero-text { flex:1 }
-    .hero-name { margin: 0; font-size:28px; font-weight:700; line-height:1;
-        background: linear-gradient(90deg,#0f172a,#111827); -webkit-background-clip: text; color: transparent; display:inline-block; }
-
-    .hero-sub { margin: 4px 0 0 0; color:#475569; font-size:14px; }
-    .hero-badge { padding:8px 12px; background:#eef2ff; color:#4338ca; border-radius:10px; font-weight:600; font-size:13px; }
-
-    /* cards area */
-    .cards-wrap { max-width: 1200px; margin: 18px auto; display:block; }
-    .card { background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%); border-radius: 14px;
-        box-shadow: 0 8px 30px rgba(2,6,23,0.05); overflow: hidden; transition: all 0.28s cubic-bezier(.2,.9,.2,1);
-        border: 1px solid rgba(15,23,42,0.05); position: relative; margin-bottom: 12px; }
-
-    .card:hover { transform: translateY(-8px); box-shadow: 0 22px 45px rgba(2,6,23,0.09); border-color: rgba(59,130,246,0.12); }
-    .card::before { content: ""; position: absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, #6366f1, #3b82f6, #06b6d4); opacity:0; transition:opacity .25s ease; }
-    .card:hover::before { opacity:1 }
-    .card img { width:100%; height:160px; object-fit:cover; display:block }
-    .card-content { padding:16px }
-    .card-title { font-size:17px; font-weight:700; color:#0f172a; margin-bottom:6px }
-    .card-subtitle { font-size:13px; color:#6b7280; margin-bottom:8px }
-    .card-text { font-size:13px; color:#374151; margin-bottom:12px; line-height:1.4 }
-    .tag { display:inline-block; background:#eef2ff; border-radius:999px; padding:6px 10px; font-size:12px; margin:3px 6px 0 0; color:#4338ca; font-weight:600 }
-
-    .card-footer { padding: 0 16px 16px 16px; }
-
-    /* botão nativo st.button estilizado */
-    .stButton>button {
-        width: 100%;
-        padding: 10px 14px;
-        border-radius: 12px !important;
-        background: linear-gradient(90deg, #4f46e5, #3b82f6) !important;
-        color: #fff !important;
-        font-weight: 700 !important;
-        border: none !important;
-        box-shadow: 0 8px 22px rgba(59,130,246,0.12) !important;
-    }
-    .stButton>button:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(59,130,246,0.18) !important; }
-
-    /* animação fade + slide pra cima */
-    @keyframes fadeUp {
-      0% { opacity: 0; transform: translateY(18px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    /* garante que cada card comece invisível - o inline style define delay e animação */
-    .card[data-animate="true"] {
-      /* animation and delay are applied inline to allow stagger */
-    }
-
-    @media (max-width: 640px) {
-      .hero-card { padding: 12px; gap:12px }
-      .hero-name { font-size:20px }
-      .cards-wrap { padding: 0 12px }
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-# ---------------------- Header / Hero ----------------------
-st.markdown(
-    "<div class='hero-card'>"
-    "<div class='avatar'>DJ</div>"
-    "<div class='hero-text'>"
-    "<div class='hero-name'>Daniel Juliano</div>"
-    "<div class='hero-sub'>Projetos selecionados em dados, finanças e automações — clique em um card para ver mais.</div>"
-    "</div>"
-    "<div class='hero-badge'>Analista Quant</div>"
-    "</div>",
-    unsafe_allow_html=True,
-)
-
-# ---------------------- Cards (com stagger animation) ----------------------
-st.markdown("<div class='cards-wrap'>", unsafe_allow_html=True)
-
-cols_per_row = 3
-rows = [projects[i:i+cols_per_row] for i in range(0, len(projects), cols_per_row)]
-
-# contador global para calcular delay
-global_index = 0
-for row in rows:
-    cols = st.columns(len(row))
-    for col, proj in zip(cols, row):
+for start in range(0, len(projects), 3):
+    row = projects[start:start + 3]
+    cols = st.columns(len(row), gap="large")
+    for offset, (col, proj) in enumerate(zip(cols, row)):
+        i = start + offset
         with col:
-            # delay stagger (em segundos). 0.06-0.12 é um bom intervalo visual
-            delay = round(global_index * 0.08, 2)
-            # inline style aplica delay e animação; data-animate para futura manipulação se quiser
-            style = f"opacity:0; animation: fadeUp .48s cubic-bezier(.2,.9,.2,1) forwards; animation-delay: {delay}s;"
             st.markdown(f"""
-            <div class='card' data-animate="true" style="{style}">
-                <img src="{proj['image']}" alt="{proj['title']}"/>
-                <div class='card-content'>
-                    <div class='card-title'>{proj['title']}</div>
-                    <div class='card-subtitle'>{proj['subtitle']}</div>
-                    <div class='card-text'>{proj['short']}</div>
-                    {''.join([f"<span class='tag'>{t}</span>" for t in proj['tags']])}
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
+        <article class="project-card">
+          <img src="{proj['image']}" alt="{proj['title']}">
+          <div class="project-body"><div class="project-no">Estudo {i+1:02d}</div>
+          <div class="project-title">{proj['title']}</div>
+          <div class="project-sub">{proj['subtitle']}</div>
+          <p class="project-desc">{proj['short']}</p>
+          {''.join(f'<span class="tag">{tag}</span>' for tag in proj['tags'])}</div>
+        </article>
+        """, unsafe_allow_html=True)
+            if st.button("Explorar projeto  →", key=f"btn_{proj['id']}", use_container_width=True):
+                st.switch_page("pages/" + proj["file"])
 
-            global_index += 1
-
-            # botão fora do card (nativo) - aparece abaixo de cada card
-            if st.button("Ver projeto →", key=f"btn_{proj['id']}"):
-                # usa API do Streamlit para trocar de página. Ajuste se sua versão não suportar.
-                st.switch_page("pages/"+proj['file'])
-                # except Exception:
-                #     # fallback: navegação via query params (mantém dentro da mesma página)
-                #     st.experimental_set_query_params(proj=proj['id'])
-
-st.markdown("</div>", unsafe_allow_html=True)
-
-# ---------------------- Footer ----------------------
-# st.markdown("---")
-# st.markdown("**Como adicionar novos projetos:** adicione um dicionário em `projects` com: `id`, `file`, `title`, `subtitle`, `short`, `image`, `tags`.")
+st.markdown('<div class="footer">Daniel Juliano · Estudos em derivativos e risco</div>', unsafe_allow_html=True)

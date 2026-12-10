@@ -45,6 +45,38 @@ def css_utils(project_name):
 
     st.markdown(css, unsafe_allow_html=True)
 
+    # Visual system shared by the project pages.
+    st.markdown("""
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+    :root { --ink:#102a43; --muted:#627d98; --teal:#087e8b; --line:#d9e2ec; }
+    .stApp { background:#f4f7fa; color:var(--ink); }
+    .block-container { max-width:1320px!important; padding:2.2rem 3rem 4rem!important; }
+    html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
+    h1,h2,h3,h4 { font-family:Manrope,sans-serif!important; color:var(--ink)!important; letter-spacing:-.035em; }
+    [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { color:#334e68; line-height:1.75; }
+    [data-testid="stDataFrame"], [data-testid="stTable"] { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    [data-testid="stMetric"] { background:white; border:1px solid var(--line); border-radius:14px; padding:1rem 1.2rem; box-shadow:0 4px 14px #102a4308; }
+    [data-testid="stMetricLabel"] { color:var(--muted); }
+    [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input, [data-testid="stSelectbox"] [data-baseweb="select"] { border-radius:9px; }
+    [data-testid="stAlert"] { border-radius:12px; }
+    .hero-card { width:100%; box-sizing:border-box; margin:0 0 2rem; padding:1.25rem 1.5rem; border-radius:18px; background:linear-gradient(115deg,#102a43,#087e8b); color:white; box-shadow:0 12px 30px #102a4322; }
+    .hero-name { color:white!important; font:700 1.35rem Manrope,sans-serif!important; }
+    .avatar { background:#ffffff20!important; border:1px solid #ffffff38; }
+    .stButton>button { width:auto!important; border:1px solid #c7d6e2!important; border-radius:999px!important; background:#fff!important; color:#31546b!important; font-weight:600!important; padding:.48rem .95rem!important; box-shadow:0 2px 6px #102a430b!important; transition:all .18s ease; }
+    .stButton>button:hover { border-color:#087e8b!important; background:#effafa!important; color:#06636d!important; transform:translateY(-1px); }
+    hr { border-color:var(--line)!important; }
+    @media(max-width:700px){ .block-container{padding:1.2rem 1rem 2rem!important} }
+    </style>
+    """, unsafe_allow_html=True)
+
+    # ---------------------- Navigation ----------------------
+    if st.button("← Início", key="back_home"):
+        try:
+            st.switch_page("app.py")
+        except Exception:
+            st.experimental_set_query_params({})
+
     # ---------------------- Hero ----------------------
     st.markdown(
         "<div class='hero-card'>"
@@ -57,14 +89,6 @@ def css_utils(project_name):
         "</div>",
         unsafe_allow_html=True,
     )
-
-    col1, col2, col3 = st.columns([0.2, 1, 0.2])
-    with col1:
-        if st.button("⬅ Voltar para Home"):
-            try:
-                st.switch_page("app.py")
-            except Exception:
-                st.experimental_set_query_params({})
 
 css = """
     <style>

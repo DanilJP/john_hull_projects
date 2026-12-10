@@ -1,5 +1,32 @@
 projects = [
     {
+        "id": "p_greeks_191",
+        "file": "Greeks_Illustration.py",
+        "title": "19.1 - Ilustração: As letras gregas",
+        "subtitle": "Black–Scholes–Merton · Call vendida · Hedge delta",
+        "short": "Reproduz o exemplo do Hull: compare o prêmio recebido ao valor teórico e explore delta, gamma, theta, vega e o hedge de 100.000 calls.",
+        "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Capítulo 19", "Opções", "Gregas"],
+    },
+    {
+        "id": "p_covered_192",
+        "file": "Covered_and_Naked.py",
+        "title": "19.2 - Posições cobertas e a descoberto",
+        "subtitle": "Call vendida · Payoff · Risco de hedge",
+        "short": "Compare a posição naked e a covered nos cenários de vencimento e veja como ambas podem se afastar do custo teórico de $240.000.",
+        "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Capítulo 19", "Hedge", "Payoff"],
+    },
+    {
+        "id": "p_stop_loss_193",
+        "file": "Stop_Loss_Hedge.py",
+        "title": "19.3 - Estratégia de stop-loss",
+        "subtitle": "Hedge discreto · Monte Carlo · Risco de trajetória",
+        "short": "Simule o hedge que compra acima do strike e vende abaixo dele. Veja por que monitorar com mais frequência não elimina o risco do procedimento.",
+        "image": "https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Capítulo 19", "Monte Carlo", "Hedge"],
+    },
+    {
         "id": "p1",
         "file": "Cross_Hedging.py",
         "title": "3.4 - Cross Hedging",
@@ -27,3 +54,7 @@ projects = [
         "tags": ["Quant", "Derivatives", "Risk"]
     }
     ]
+
+projects.sort(key=lambda project: tuple(
+    int(part) for part in project["title"].split(" - ", 1)[0].split(".")
+))
