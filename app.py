@@ -68,6 +68,7 @@ if st.session_state.selected_theme is None:
     for col, (theme, details) in zip(theme_cols, themes.items()):
         with col:
             st.markdown(f'<div class="theme-card" style="{details["style"]}"><h3>{theme}</h3><p>{details["description"]}</p></div>', unsafe_allow_html=True)
+            st.write("")  # Add spacing between the card and the button
             if st.button(f"Ver projetos de {theme}  →", key=f"theme_{theme}", use_container_width=True):
                 st.session_state.selected_theme = theme
                 st.rerun()
