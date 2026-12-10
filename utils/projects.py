@@ -70,14 +70,104 @@ projects = [
         "tags": ["Ciência de Dados", "Regressão", "Scikit-learn"]
     },
     {
-        "id": "p_regression_models",
+        "id": "p_polynomial",
         "theme": "Ciência de Dados",
-        "file": "Regression_Models.py",
-        "title": "1.2 - Laboratório de Modelos de Regressão",
-        "subtitle": "Comparação · Regularização · Árvores · SVR",
-        "short": "Compare modelos clássicos de regressão e classificação, explore suas métricas e entenda quando cada abordagem pode ser útil.",
-        "image": "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1200&q=80",
-        "tags": ["Ciência de Dados", "Machine Learning", "Modelos"]
+        "file": "Polynomial_Regression.py",
+        "title": "1.2 - Regressão Polinomial",
+        "subtitle": "Curvas · Engenharia de atributos · Previsão",
+        "short": "Modele uma resposta curva entre temperatura e produtividade e veja como o grau do polinômio altera o ajuste.",
+        "image": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Ciência de Dados", "Não linearidade", "Scikit-learn"]
+    },
+    {
+        "id": "p_ridge",
+        "theme": "Ciência de Dados",
+        "file": "Ridge_Regression.py",
+        "title": "1.3 - Regressão Ridge",
+        "subtitle": "Regularização L2 · Estabilidade · Colinearidade",
+        "short": "Estime receita de campanhas com canais correlacionados e explore como a penalização L2 estabiliza os coeficientes.",
+        "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Ridge", "Regularização", "Marketing"]
+    },
+    {
+        "id": "p_lasso",
+        "theme": "Ciência de Dados",
+        "file": "Lasso_Regression.py",
+        "title": "1.4 - Regressão Lasso",
+        "subtitle": "Regularização L1 · Seleção de variáveis",
+        "short": "Investigue quais canais de marketing ajudam a prever receita e como o Lasso pode zerar coeficientes pouco úteis.",
+        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Lasso", "Feature Selection", "Marketing"]
+    },
+    {
+        "id": "p_elastic_net",
+        "theme": "Ciência de Dados",
+        "file": "Elastic_Net_Regression.py",
+        "title": "1.5 - Elastic Net",
+        "subtitle": "Penalizações L1 + L2 · Variáveis correlacionadas",
+        "short": "Combine seleção de variáveis e estabilidade para modelar campanhas com canais de mídia correlacionados.",
+        "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Elastic Net", "Regularização", "Marketing"]
+    },
+    {
+        "id": "p_logistic",
+        "theme": "Ciência de Dados",
+        "file": "Logistic_Regression.py",
+        "title": "1.6 - Regressão Logística",
+        "subtitle": "Classificação · Probabilidades · Decisão",
+        "short": "Estime risco de inadimplência com variáveis financeiras e ajuste o limiar usado para classificar clientes.",
+        "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Classificação", "Probabilidade", "Crédito"]
+    },
+    {
+        "id": "p_decision_tree",
+        "theme": "Ciência de Dados",
+        "file": "Decision_Tree_Regression.py",
+        "title": "1.7 - Árvore de Decisão",
+        "subtitle": "Regras · Segmentação · Interpretabilidade",
+        "short": "Preveja atrasos de entrega usando regras em sequência e controle a profundidade da árvore.",
+        "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Árvores", "Regras", "Logística"]
+    },
+    {
+        "id": "p_random_forest",
+        "theme": "Ciência de Dados",
+        "file": "Random_Forest_Regression.py",
+        "title": "1.8 - Random Forest",
+        "subtitle": "Ensemble · Árvores · Importância de variáveis",
+        "short": "Combine árvores para prever atrasos de entrega e explore o efeito do número de árvores no modelo.",
+        "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Ensemble", "Random Forest", "Logística"]
+    },
+    {
+        "id": "p_gradient_boosting",
+        "theme": "Ciência de Dados",
+        "file": "Gradient_Boosting_Regression.py",
+        "title": "1.9 - Gradient Boosting",
+        "subtitle": "Boosting · Aprendizado sequencial · Árvores",
+        "short": "Veja como árvores pequenas corrigem erros em sequência para estimar o atraso de entregas.",
+        "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Boosting", "Ensemble", "Logística"]
+    },
+    {
+        "id": "p_svr",
+        "theme": "Ciência de Dados",
+        "file": "SVR_Regression.py",
+        "title": "1.10 - Support Vector Regression",
+        "subtitle": "Margem · Kernel RBF · Tolerância ao erro",
+        "short": "Ajuste uma previsão não linear de atrasos com SVR e explore a tolerância ε e a complexidade C.",
+        "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["SVR", "Kernel", "Não linearidade"]
+    },
+    {
+        "id": "p_quantile",
+        "theme": "Ciência de Dados",
+        "file": "Quantile_Regression.py",
+        "title": "1.11 - Regressão Quantílica",
+        "subtitle": "Percentis · Incerteza · Planejamento",
+        "short": "Estime o percentil de atraso de entrega para planejar prazos mais conservadores que a previsão média.",
+        "image": "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1200&q=85",
+        "tags": ["Quantis", "Planejamento", "Logística"]
     }
     ]
 
