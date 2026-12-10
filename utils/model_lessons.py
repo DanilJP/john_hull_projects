@@ -228,14 +228,29 @@ def show_lesson(slug):
         rmse = np.sqrt(mean_squared_error(y_test, predictions))
         r2 = r2_score(y_test, predictions)
         c1, c2, c3 = st.columns(3)
-        c1.metric("MAE", f"{mae:.2f}")
-        c2.metric("RMSE", f"{rmse:.2f}")
-        c3.metric("R²", f"{r2:.3f}")
+        c1.metric("MAE", f"{mae:.2f}", help="Média de |real − previsto|. Está em pontos de produtividade; menor indica erros absolutos menores.")
+        c2.metric("RMSE", f"{rmse:.2f}", help="Raiz da média dos erros ao quadrado. Está em pontos e dá mais peso a erros grandes; menor costuma ser melhor.")
+        c3.metric("R²", f"{r2:.3f}", help="1 é ajuste perfeito; 0 equivale a prever a média; abaixo de 0 é pior que essa referência.")
         fig = go.Figure()
-        fig.add_trace(go.Scatter(x=y_test, y=predictions, mode="markers", name="Previsões", marker=dict(color="#087e8b", size=8, opacity=0.72)))
-        low, high = float(min(y_test.min(), predictions.min())), float(max(y_test.max(), predictions.max()))
-        fig.add_trace(go.Scatter(x=[low, high], y=[low, high], mode="lines", name="Ajuste perfeito", line=dict(color="#f97316", dash="dash")))
-        fig.update_layout(xaxis_title="Valor real", yaxis_title="Valor previsto", height=400)
+        if slug == "polynomial":
+            x_name = X.columns[0]
+            grid = pd.DataFrame({x_name: np.linspace(float(X[x_name].min()), float(X[x_name].max()), 250)})
+            curve = model.predict(grid)
+            fig.add_trace(go.Scatter(x=X_test[x_name], y=y_test, mode="markers", name="Observações de teste", marker=dict(color="#087e8b", size=8, opacity=0.72)))
+            fig.add_trace(go.Scatter(x=grid[x_name], y=curve, mode="lines", name=f"Polinômio de grau {value}", line=dict(color="#f97316", width=3)))
+            fig.update_layout(title="Temperatura e produtividade: curva polinomial ajustada", xaxis_title=x_name, yaxis_title="Produtividade estimada", height=420)
+        else:
+            fig.add_trace(go.Scatter(x=y_test, y=predictions, mode="markers", name="Previsões", marker=dict(color="#087e8b", size=8, opacity=0.72)))
+            low, high = float(min(y_test.min(), predictions.min())), float(max(y_test.max(), predictions.max()))
+            fig.add_trace(go.Scatter(x=[low, high], y=[low, high], mode="lines", name="Ajuste perfeito", line=dict(color="#f97316", dash="dash")))
+            fig.update_layout(xaxis_title="Valor real", yaxis_title="Valor previsto", height=400)
+        if slug == "polynomial":
+            with st.expander("O que significam estas métricas e como são calculadas?"):
+                st.markdown("As métricas comparam as notas de produtividade reais (`y`) com as previsões (`ŷ`) **somente nas observações de teste**, que não foram usadas para ajustar o modelo.")
+                st.markdown("**MAE — erro absoluto médio:** média da distância entre cada valor real e previsto. Fica na mesma unidade do alvo (aqui, pontos de produtividade); por exemplo, MAE 3 significa erro típico absoluto de cerca de 3 pontos. Menor é melhor.\n\n\\[MAE = \\frac{1}{n}\\sum_{i=1}^{n}|y_i-\\hat{y}_i|\\]")
+                st.markdown("**RMSE — raiz do erro quadrático médio:** calcula a média dos erros ao quadrado e tira a raiz. Também fica em pontos de produtividade, mas erros grandes pesam mais do que no MAE. Menor é melhor.\n\n\\[RMSE = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n}(y_i-\\hat{y}_i)^2}\\]")
+                st.markdown("**R² — coeficiente de determinação:** compara o erro do modelo com a variação dos dados em torno da média. R² = 1 indica previsões perfeitas; R² = 0 equivale a prever sempre a média; R² negativo significa que o modelo foi pior do que essa referência.\n\n\\[R^2 = 1 - \\frac{\\sum_i(y_i-\\hat{y}_i)^2}{\\sum_i(y_i-\\bar{y})^2}\\]")
+                st.caption("Nenhuma métrica sozinha prova que o modelo generaliza. O conjunto de teste é uma estimativa; em aplicações reais, também use validação cruzada e confira os resíduos.")
         if slug == "quantile":
             coverage = float(np.mean(y_test <= predictions))
             st.metric("Cobertura observada", f"{coverage:.1%}", help="Fração dos valores reais abaixo do quantil previsto; compare com o quantil escolhido.")
