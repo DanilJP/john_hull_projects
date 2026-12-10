@@ -52,6 +52,15 @@ projects = [
         "short": "Exploração didática do preço de mercado do risco (λ), mundos real vs risk-neutral e implicações para derivativos.",
         "image": "https://www.toolshero.com/wp-content/uploads/2018/06/monte-carlo-simulation-toolshero.jpg",
         "tags": ["Quant", "Derivatives", "Risk"]
+    },
+    {
+        "id": "p_linear_regression",
+        "file": "Linear_Regression.py",
+        "title": "1.1 - Regressão Linear",
+        "subtitle": "Ciência de Dados · Machine Learning · Python",
+        "short": "Explore como horas de estudo se relacionam com notas usando regressão linear, métricas e visualização interativa.",
+        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+        "tags": ["Ciência de Dados", "Regressão", "Scikit-learn"]
     }
     ]
 
